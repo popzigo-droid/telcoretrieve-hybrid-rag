@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telcoretrieve-kit"
+version = "1.0.0"
+description = "Spec-aware Hybrid RAG engine for 3GPP, ITU-T, O-RAN, TM Forum, and CAMARA telecom standards (Zindi TelcoRetrieve Challenge)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+keywords = ["rag", "telecom", "3gpp", "itu-t", "tmforum", "o-ran", "bm25", "rrf", "reranker", "zindi"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+numpy = ["numpy>=1.26"]
+ml = [
+    "numpy>=1.26",
+    "torch>=2.3",
+    "transformers>=4.48",
+    "sentence-transformers>=3.3",
+    "accelerate>=1.0",
+]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+telcoretrieve-pipeline = "telcoretrieve_kit.pipeline:main"
+telcoretrieve-eval = "telcoretrieve_kit.telecom_eval:main"
+
+[tool.setuptools.packages.find]
+include = ["telcoretrieve_kit*"]
